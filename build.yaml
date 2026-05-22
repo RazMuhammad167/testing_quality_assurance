@@ -1,0 +1,12 @@
+targets:
+  $default:
+    builders:
+      mockito|mockBuilder:
+        generate_for:
+          - test/**_test.dart
+        options:
+          # Generate mocks for all classes annotated with @GenerateMocks
+          # This will create .mocks.dart files alongside test files
+          unsupported_members: false
+          fallback_generators:
+            - mockito|mockBuilder
